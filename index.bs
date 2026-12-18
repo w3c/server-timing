@@ -104,42 +104,48 @@ urlPrefix: https://fetch.spec.whatwg.org/; spec: FETCH; type: dfn
   <li><p>Let |params| be an empty [=ordered map=].</p></li>
 
   <li>
-    <p>While |position| is not at the end of |field|:</p>
+    <p>While |position| is not past the end of |field|:</p>
 
     <ol>
       <li><p>Advance |position| by 1.</p></li>
 
-      <li><p>Let |paramName| be the result of [=collecting a sequence of code points=] from |field| that are not equal to U+003D (=), given |position|.</p></li>
+      <li><p>Let |paramName| be the result of [=collecting a sequence of code points=] from |field| that are neither U+003D (=) nor U+003B (;), given |position|.</p></li>
 
       <li><p>[=Strip leading and trailing ASCII whitespace=] from |paramName|.</p></li>
 
-      <li><p>If |paramName| is an empty string or |params|[|paramName|] [=map/exists=], [=iteration/continue=].</p></li>
-
-      <li><p>Advance |position| by 1.</p></li>
+      <li><p>Set |paramName| to |paramName| in [=ASCII lowercase=].</p></li>
 
       <li><p>Let |paramValue| be an empty string.</p></li>
 
-      <li><p>[=Skip ASCII whitespace=] within |field| given |position|.</p></li>
-
       <li>
-        <p>If the [=code point=] at |position| within |field| is U+0022 ("), then:</p>
+        <p>If |position| is not past the end of |field| and the [=code point=] at |position| within |field| is U+003D (=), then:</p>
 
         <ol>
-          <li><p>Set |paramValue| to the result of [=collecting an HTTP quoted string=] from |field| given |position| with the <i>extract-value flag</i> set.</p></li>
+          <li><p>Advance |position| by 1.</p></li>
+
+          <li><p>[=Skip ASCII whitespace=] within |field| given |position|.</p></li>
+
+          <li>
+            <p>If |position| is not past the end of |field| and the [=code point=] at |position| within |field| is U+0022 ("), then:</p>
+
+            <ol>
+              <li><p>Set |paramValue| to the result of [=collecting an HTTP quoted string=] from |field| given |position| and true.</p></li>
+            </ol>
+          </li>
+
+          <li>
+            <p>Otherwise:</p>
+
+            <ol>
+              <li><p>Set |paramValue| to the result of [=collecting a sequence of code points=] from |field| that match the <code>tchar</code> production in [[!RFC9110]], given |position|.</p></li>
+            </ol>
+          </li>
 
           <li><p>[=Collect a sequence of code points=] from |field| that are not equal to U+003B (;), given |position|. The result is not used.</p></li>
         </ol>
       </li>
 
-      <li>
-        <p>Otherwise:</p>
-
-        <ol>
-          <li><p>Let |rawParamValue| be the result of [=collecting a sequence of code points=] from |field| that are not equal to U+003B (;), given |position|.</p></li>
-
-          <li><p>Let |paramValue| be the result of [=strip leading and trailing ASCII whitespace|stripping=] |rawParamValue|.</p></li>
-        </ol>
-      </li>
+      <li><p>If |paramName| is not the empty string and |params|[|paramName|] does not [=map/exists|exist=], [=map/set|set=] |params|[|paramName|] to |paramValue|.</p></li>
     </ol>
   </li>
 
