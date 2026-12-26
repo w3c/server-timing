@@ -218,7 +218,7 @@ partial interface PerformanceResourceTiming {
     </ol>
   </li>
 
-  <li><p>Return |entries|.</p></li>
+  <li><p>Return the result of [=creating a frozen array=] from |entries|.</p></li>
 </ol>
 
 <section class='informative'>
