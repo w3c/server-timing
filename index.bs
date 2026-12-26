@@ -93,11 +93,13 @@ urlPrefix: https://fetch.spec.whatwg.org/; spec: FETCH; type: dfn
 <ol>
   <li><p>Let |position| be a [=string/position variable=], initially pointing at the start of |field|.</p></li>
 
-  <li><p>Let <var ignore>name</var> be the result of [=collecting a sequence of code points=] from |field| that are not equal to U+003B (;), given |position|.</p></li>
+  <li><p>[=Skip ASCII whitespace=] within |field| given |position|.</p></li>
 
-  <li><p>[=Strip leading and trailing ASCII whitespace=] from <var ignore>name</var>.</p></li>
+  <li><p>Let <var ignore>name</var> be the result of [=collecting a sequence of code points=] from |field| that match the <code>tchar</code> production in [[!RFC9110]], given |position|.</p></li>
 
   <li><p>If <var ignore>name</var> is an empty string, return null.</p></li>
+
+  <li><p>[=Collect a sequence of code points=] from |field| that are not equal to U+003B (;), given |position|. The result is not used.</p></li>
 
   <li><p>Let |metric| be a new {{PerformanceServerTiming}} whose [=PerformanceServerTiming/metric name=] is <var ignore>name</var>.</p></li>
 
