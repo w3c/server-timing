@@ -82,7 +82,7 @@ urlPrefix: https://fetch.spec.whatwg.org/; spec: FETCH; type: dfn
   <ul>
     <li><span class=allow-2119>To minimize the HTTP overhead the provided names and descriptions should be kept as short as possible - e.g. use abbreviations and omit optional values where possible.</span></li>
 
-    <li>Because there can be no guarantee of clock synchronization between client, server, and intermediaries, it is impossible to map a meaningful <code>startTime</code> onto the clients timeline. For that reason, any <code>startTime</code> attribution is purposely omitted from this specification. If the developers want to establish a relationship between multiple entries, they can do so by communicating custom data via metric names and/or descriptions.</li>
+    <li>Because there can be no guarantee of clock synchronization between client, server, and intermediaries, it is impossible to map a meaningful <code>startTime</code> onto the client's timeline. For that reason, any <code>startTime</code> attribution is purposely omitted from this specification. If the developers want to establish a relationship between multiple entries, they can do so by communicating custom data via metric names and/or descriptions.</li>
 
     <li><span class=allow-2119>The server and/or any relevant intermediaries are in full control of which metrics are communicated to the user agent and when. For example, access to some metrics may be restricted due to privacy or security reasons - see <a href="#privacy-and-security"></a> section.</span></li>
   </ul>
@@ -328,11 +328,11 @@ partial interface PerformanceResourceTiming {
   <p>In addition to surfacing server sent performance metrics in the developer tools, a standard JavaScript interface enables analytics tools to automatically collect, process, beacon, and aggregate these metrics for operational and performance analysis.</p>
 
   <h3 id="measuring-request-routing-performance">Measuring request routing performance</h3>
-  <p><span class=allow-2119>Server Timing enables origin servers to communicate performance metrics about where or how time is spent while processing the request. However, the same request and response may also be routed through one or more multiple proxies (e.g. cache servers, load balancers, and so on), each of which may introduce own delays and may want to provide performance metrics into where or how the time is spent.</span></p>
+  <p><span class=allow-2119>Server Timing enables origin servers to communicate performance metrics about where or how time is spent while processing the request. However, the same request and response may also be routed through one or more proxies (e.g. cache servers, load balancers, and so on), each of which may introduce its own delays and may want to provide performance metrics into where or how the time is spent.</span></p>
 
   <p><span class=allow-2119>For example, a CDN edge node may want to report which data center was being used, if the resource was available in cache, and how long it took to retrieve the response from cache or from the origin server. Further, the same process may be repeated by other proxies, thus allowing full end-to-end visibility into how the request was routed and where the time was spent.</span></p>
 
-  <p><span class=allow-2119>Similarly, when a Service Worker is active, some or all of the navigation and resource requests may be routed through it. Effectively, an active Service Worker is a local proxy that is able to reroute requests, serve cached responses, synthesize responses, and more. As a result, Server Timing enables Service Worker to report custom performance metrics about how the request was processed: whether it was fetched from a server or served from local cache, duration of relevant the processing steps, and so on.</span></p>
+  <p><span class=allow-2119>Similarly, when a Service Worker is active, some or all of the navigation and resource requests may be routed through it. Effectively, an active Service Worker is a local proxy that is able to reroute requests, serve cached responses, synthesize responses, and more. As a result, Server Timing enables Service Worker to report custom performance metrics about how the request was processed: whether it was fetched from a server or served from local cache, duration of the relevant processing steps, and so on.</span></p>
 </section>
 
 <section class='informative'>
